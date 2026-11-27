@@ -13,7 +13,7 @@ import InterviewHistory from "./pages/InterviewHistory";
 import Pricing from "./pages/Pricing";
 import InterviewReport from "./pages/InterviewReport";
 
-export const ServerUrl = "";
+export const ServerUrl = import.meta.env.VITE_SERVER_URL || "";
 const App = () => {
   const dispatch = useDispatch();
   useEffect(() => {

@@ -11,7 +11,11 @@ import interviewRouter from "./routes/interview.route.js"
 import paymentRouter from "./routes/payment.route.js"
 const app = express()
 app.use(cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        process.env.CLIENT_URL,          // Netlify URL
+    ].filter(Boolean),
     credentials: true
 }))
 

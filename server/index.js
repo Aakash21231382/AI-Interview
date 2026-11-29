@@ -10,18 +10,30 @@ import userRouter from "./routes/user.route.js"
 import interviewRouter from "./routes/interview.route.js"
 import paymentRouter from "./routes/payment.route.js"
 const app = express()
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://ai-aakash-interview.netlify.app",
+    process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/$/, "") : null
+].filter(Boolean)
+
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "http://localhost:5174",
-        process.env.CLIENT_URL,          // Netlify URL
-    ].filter(Boolean),
-    credentials: true
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const cleanOrigin = origin.replace(/\/$/, "");
+        if (allowedOrigins.includes(cleanOrigin) || cleanOrigin.endsWith(".netlify.app")) {
+            return callback(null, true);
+        }
+        return callback(null, false);
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }))
 
-// app.get("/",(req,res)=>{
-//     return res.json({message:"Server Satrted"})
-// })
+app.get("/", (req, res) => {
+    return res.json({ message: "AI Interview Server is running perfectly!" })
+})
 
 app.use(express.json())
 app.use(cookieParser())
